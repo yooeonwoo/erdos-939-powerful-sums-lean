@@ -1,52 +1,75 @@
 version: v0.4
 project:
   name: Erdős Problem 939 — Powerful sums
-  description: >-
-    For every r ≥ 6 there are infinitely many sets of exactly r − 2 distinct
-    positive r-powerful integers with gcd one and an r-powerful sum. There are
-    also infinitely many positive coprime triples of 3-powerful integers
-    satisfying a + b = c.
-  authors: ["Eonwoo Yoo (yooeonwoo)"]
-  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  description: For every r ≥ 6 there are infinitely many sets of exactly r − 2 distinct positive r-powerful
+    integers with gcd one and an r-powerful sum. There are also infinitely many positive coprime triples
+    of 3-powerful integers satisfying a + b = c.
+  authors:
+  - Eonwoo Yoo (yooeonwoo)
+  responsible_maintainers:
+  - Eonwoo Yoo (yooeonwoo)
   license: Apache-2.0
 classification:
-  arxiv: ["math.NT"]
-  msc2020: ["11N25"]
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N25
 sources:
-  - title: On a conjecture of Erdős on 3-powerful numbers
-    authors: ["A. Nitaj"]
-    type: article
-    location: Bulletin of the London Mathematical Society (1995), pp. 317–318
-    relationship: independently-proves
-    note: The integer doubling argument starts from the numerical solution cited in Problem 939.
-  - title: Erdős Problem 939
-    id: https://www.erdosproblems.com/939
-    type: problem
-    relationship: background
-    note: The problem records Stijn Cambie's examples for powerful sums.
-  - title: Discussion of Erdős Problem 939
-    id: https://www.erdosproblems.com/forum/thread/939
-    type: discussion
-    relationship: adapts
-    note: The pinned statement credits the binomial construction to GPT-5.5 Pro prompted by Liam Price.
-  - title: Formal Conjectures, Erdős Problem 939
-    authors: ["The Formal Conjectures Authors"]
-    id: f606af160664c5a10952e9a957b100a1cd45bbeb
-    location: FormalConjectures/ErdosProblems/939.lean and the Nat.Full and Finset.Coprime declarations
-    license: Apache-2.0
-    relationship: formalizes
+- title: On a conjecture of Erdős on 3-powerful numbers
+  authors:
+  - A. Nitaj
+  type: article
+  location: Bulletin of the London Mathematical Society (1995), pp. 317–318
+  relationship: independently-proves
+  note: The integer doubling argument starts from the numerical solution cited in Problem 939.
+- title: Erdős Problem 939
+  id: https://www.erdosproblems.com/939
+  type: problem
+  relationship: background
+  note: The problem records Stijn Cambie's examples for powerful sums.
+- title: Discussion of Erdős Problem 939
+  id: https://www.erdosproblems.com/forum/thread/939
+  type: discussion
+  relationship: adapts
+  note: The pinned statement credits the binomial construction to GPT-5.5 Pro prompted by Liam Price.
+- title: Formal Conjectures, Erdős Problem 939
+  authors:
+  - The Formal Conjectures Authors
+  id: f606af160664c5a10952e9a957b100a1cd45bbeb
+  location: FormalConjectures/ErdosProblems/939.lean and the Nat.Full and Finset.Coprime declarations
+  license: Apache-2.0
+  relationship: formalizes
 status:
   scope: The finite, infinite_of_six_le, triples, seven, and eight variants.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: agent
-      framework: Codex in Orca
-      prompting_notes: The task supplied a binomial construction and an integer tangent-doubling recurrence.
+  - method: agent
+    framework: Codex in Orca
+    prompting_notes: The task supplied a binomial construction and an integer tangent-doubling recurrence.
+      Under human maintainer direction (Eonwoo Yoo), the AI coding agent (Codex in Orca) read the cited
+      mathematical sources and pinned upstream statements and drafted the original Lean 4 proof modules,
+      Challenge/Solution packaging, and verification scripts. The human maintainer selected the target
+      problem, supplied the statement specification and originality/standard-axiom constraints, and directed
+      packaging and verification.
+    tool_setup: Local Lean 4.35.0-rc2 toolchain, Mathlib, Lake Comparator, NanoDa, con-ron, and leanchecker.
+  notes: Proof modules were authored with AI assistance (Codex in Orca) under human maintainer direction
+    and verified mechanically by the Lean 4 kernel, leanchecker, and Palomar Comparator across the Lean,
+    NanoDa, and con-ron kernels.
 fidelity:
-  divergences: The five theorem signatures and three mathematical definitions match the pinned upstream declaration text.
+  divergences: The five theorem signatures and three mathematical definitions match the pinned upstream
+    declaration text.
 review:
   status: self-assessed
-
+  reviewers:
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer (Eonwoo Yoo), who checked statement and definition
+    fidelity against the cited sources and pinned upstream declarations, Mathlib-only source originality,
+    zero-sorry completeness outside Challenge.lean, standard axioms only (propext, Classical.choice, Quot.sound),
+    and independent kernel verification via lake build, leanchecker, and Palomar Comparator (Lean, NanoDa,
+    and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.

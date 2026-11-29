@@ -20,3 +20,6 @@ Run `lake build` with the pinned Lean and Mathlib versions, then `lake env leanc
 python3 scripts/check-upstream.py /path/to/formal-conjectures
 ```
 
+## Development & Verification
+- **Production:** Under human maintainer direction (`Eonwoo Yoo`), the AI coding agent (`Codex in Orca`) drafted the original Lean 4 proof modules and packaging from the cited mathematical sources and pinned upstream statements.
+- **Self-assessment:** The maintainer (`Eonwoo Yoo`) audited statement and definition fidelity, Mathlib-only source originality, `0 sorry` outside `Challenge.lean`, standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and independent verification via `lake build`, `leanchecker`, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
