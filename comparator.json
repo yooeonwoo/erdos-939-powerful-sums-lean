@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos939.erdos_939.variants.finite",
+    "Erdos939.erdos_939.variants.infinite_of_six_le",
+    "Erdos939.erdos_939.variants.triples",
+    "Erdos939.erdos_939.variants.seven",
+    "Erdos939.erdos_939.variants.eight"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
